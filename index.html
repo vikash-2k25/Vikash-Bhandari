@@ -1,226 +1,690 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikash | Data Analyst Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikash | Data Analyst & Accounts Assistant</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    /* Global Styles */
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; scroll-behavior: smooth; }
-    body { background: navy; color: white; overflow-x: hidden; }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  scroll-behavior: smooth;
+}
 
-    /* Header & Navigation */
-    header { 
-      position: sticky; 
-      top: 0; 
-      background: #222e42; 
-      padding: 15px 10%; 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      z-index: 1000; 
-      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    }
-    header h1 { font-size: 24px; color: #38bdf8; }
+body {
+  background: navy;
+  color: white;
+  overflow-x: hidden;
+}
 
-    /* Desktop Nav */
-    nav ul { list-style: none; display: flex; gap: 25px; }
-    nav ul li a { text-decoration: none; color: #efefef; font-weight: 500; transition: 0.3s; }
-    nav ul li a:hover { color: #38bdf8; }
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  background: #222e42;
+  padding: 15px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
 
-    /* Mobile Menu Toggle (Hamburger) */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-      gap: 5px;
-    }
-    .menu-toggle span {
-      width: 25px;
-      height: 3px;
-      background: #38bdf8;
-      border-radius: 5px;
-      transition: 0.3s;
-    }
+header h1 {
+  font-size: 24px;
+  color: #38bdf8;
+  white-space: nowrap;
+}
 
-    /* Sections General Styling */
-    section { padding: 80px 10%; animation: fadeIn 1.5s ease-in-out; }
-    
-    /* Home Section */
-    #Home { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; text-align: center; gap: 40px; min-height: 90vh; }
-    .home-left img { width: 280px; height: 280px; border-radius: 50%; border: 5px solid #38bdf8; object-fit: cover; box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
-    .home-right { max-width: 600px; }
-    .home-h1 { font-size: 3.5rem; color: aqua; }
-    .home-h6 { font-size: 1.6rem; color: #38bdf8; margin-top: 10px; }
-    .home-para { margin-top: 20px; font-size: 1.1rem; line-height: 1.6; color: #ddd; }
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
 
-    /* Utility Classes */
-    .section-title { color: aqua; font-size: 2.2rem; margin-bottom: 25px; border-bottom: 3px solid #38bdf8; display: inline-block; }
-    #btn { background-color: #38bdf8; color: black; font-weight: bold; padding: 12px 25px; border-radius: 5px; text-decoration: none; display: inline-block; transition: 0.3s; margin-top: 20px; }
-    #btn:hover { background-color: aqua; transform: translateY(-3px); }
+nav ul li a {
+  text-decoration: none;
+  color: #efefef;
+  font-weight: 500;
+  transition: 0.3s;
+}
 
-    /* Skills */
-    .skills-container { display: flex; flex-wrap: wrap; gap: 12px; }
-    .skills-tag { background: rgba(56, 189, 248, 0.2); border: 1px solid #38bdf8; color: white; padding: 8px 18px; border-radius: 20px; font-size: 0.9rem; transition: 0.3s; }
-    .skills-tag:hover { background: #38bdf8; color: black; }
+nav ul li a:hover {
+  color: #38bdf8;
+}
 
-    /* Project Cards */
-    .project-card { background: rgba(34, 46, 66, 0.6); border: 1px solid #38bdf8; padding: 25px; border-radius: 12px; margin-bottom: 25px; transition: 0.3s; }
-    .project-card:hover { transform: translateY(-5px); background: rgba(34, 46, 66, 0.9); }
-    .project-card h3 { color: aquamarine; margin-bottom: 10px; }
-    .tech-stack { color: #38bdf8; font-weight: bold; margin-top: 15px; font-size: 0.85rem; }
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 5px;
+}
 
-    /* Contact */
-    .contact-info { font-size: 1.1rem; margin-bottom: 15px; }
-    .contact-info a { color: aqua; text-decoration: none; }
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #38bdf8;
+  border-radius: 5px;
+}
 
-    /* Footer */
-    footer { text-align: center; padding: 30px; background: #222e42; border-top: 2px solid #38bdf8; }
+/* Sections */
+section {
+  padding: 80px 10%;
+  scroll-margin-top: 75px;
+  animation: fadeIn 1s ease-in-out;
+}
 
-    /* --- RESPONSIVE DESIGN (Mobiles) --- */
-    @media (max-width: 768px) {
-      header { padding: 15px 5%; }
-      .menu-toggle { display: flex; } /* Show Hamburger */
+/* Home */
+#Home {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 50px;
+  min-height: 90vh;
+}
 
-      nav ul {
-        display: none; /* Hide menu initially */
-        flex-direction: column;
-        position: absolute;
-        top: 65px;
-        left: 0;
-        width: 100%;
-        background: #222e42;
-        padding: 30px;
-        text-align: center;
-        border-bottom: 3px solid #38bdf8;
-      }
+.home-left img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 5px solid #38bdf8;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(56,189,248,0.5);
+}
 
-      nav ul.active { display: flex; } /* Show when toggled */
+.home-right {
+  max-width: 650px;
+}
 
-      #Home { flex-direction: column; padding: 40px 5%; }
-      .home-h1 { font-size: 2.5rem; }
-      .home-left img { width: 200px; height: 200px; }
-      
-      section { padding: 60px 5%; }
-    }
+.home-h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: aqua;
+}
 
-    /* Animations */
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
+.home-h6 {
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: #38bdf8;
+  margin-top: 10px;
+}
+
+.home-para {
+  margin-top: 20px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #ddd;
+}
+
+/* Section Titles */
+.section-title {
+  color: aqua;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 25px;
+  border-bottom: 3px solid #38bdf8;
+  display: inline-block;
+}
+
+.sub-title {
+  color: #38bdf8;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  margin: 30px 0 18px;
+}
+
+/* Buttons */
+.btn {
+  background-color: #38bdf8;
+  color: black;
+  font-weight: bold;
+  padding: 12px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+  margin: 10px 8px 0 0;
+  border: 1px solid #38bdf8;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: aqua;
+  transform: translateY(-3px);
+}
+
+.resume-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Skills */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills-tag {
+  background: rgba(56,189,248,0.2);
+  border: 1px solid #38bdf8;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  transition: 0.3s;
+  overflow-wrap: anywhere;
+}
+
+.skills-tag:hover {
+  background: #38bdf8;
+  color: black;
+}
+
+/* Projects */
+.project-card {
+  background: rgba(34,46,66,0.6);
+  border: 1px solid #38bdf8;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  background: rgba(34,46,66,0.9);
+}
+
+.project-card h3 {
+  color: aquamarine;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  line-height: 1.7;
+  color: #ddd;
+}
+
+.tech-stack {
+  color: #38bdf8 !important;
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 0.85rem;
+}
+
+/* Contact */
+.contact-info {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.contact-info a {
+  color: aqua;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #222e42;
+  border-top: 2px solid #38bdf8;
+  line-height: 1.8;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  section {
+    padding: 70px 6%;
+  }
+
+  nav ul {
+    gap: 15px;
+  }
+
+  .home-left img {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  header h1 {
+    font-size: 19px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #222e42;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 3px solid #38bdf8;
+    gap: 20px;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  #Home {
+    flex-direction: column;
+    gap: 25px;
+    padding: 55px 5%;
+    min-height: auto;
+  }
+
+  .home-left img {
+    width: 190px;
+    height: 190px;
+  }
+
+  .home-para {
+    font-size: 0.95rem;
+  }
+
+  section {
+    padding: 55px 5%;
+  }
+
+  .skills-container {
+    gap: 9px;
+  }
+
+  .skills-tag {
+    font-size: 0.8rem;
+    padding: 7px 12px;
+  }
+
+  .project-card {
+    padding: 20px;
+  }
+
+  .resume-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .resume-buttons .btn {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .btn {
+    padding: 11px 18px;
+  }
+
+  .contact-info {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  header h1 {
+    font-size: 16px;
+  }
+
+  .home-left img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .skills-tag {
+    font-size: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Vikash's Portfolio</h1>
-    <div class="menu-toggle" id="mobile-menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <nav>
-      <ul id="nav-list">
-        <li><a href="#Home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<!-- Header -->
+<header>
+  <h1>Vikash's Portfolio</h1>
 
-  <section id="Home">
-    <div class="home-left">
-      <img src=https://github.com/vikash-2k25/Vikash-Bhandari/blob/main/vikAsh.png?raw=true" />
-    </div>
-    <div class="home-right">
-      <h1 class="home-h1">Hi, I'm Vikash</h1>
-      <h4 class="home-h6">Data Analyst</h4>
-      <p class="home-para">
-         Detail-oriented Data Analyst specializing in converting raw datasets into actionable insights using PostgreSQL, Python, and Power BI.
-      </p>
-      <a href="#projects" id="btn">View My Work</a>
-    </div>
-  </section>
+  <button class="menu-toggle"
+    id="mobile-menu"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="nav-list">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
-  <section id="about">
-    <h2 class="section-title">Professional Summary</h2>
-    <p style="line-height: 1.8; color: #ddd;">
-      Results-driven Data Analyst with hands-on experience in the complete data analytics lifecycle. Proficient in PostgreSQL, Python (Pandas, NumPy, Matplotlib), and Power BI. Experienced in transforming raw datasets into actionable insights through EDA, KPI dashboard development, and data-driven storytelling across healthcare, HR, and e-commerce domains.
+  <nav>
+    <ul id="nav-list">
+      <li><a href="#Home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Home -->
+<section id="Home">
+
+  <div class="home-left">
+    <img
+      src="https://github.com/vikash-2k25/Vikash-Bhandari/blob/main/vikAsh.png?raw=true"
+      alt="Vikash Bhandari Profile Photo">
+  </div>
+
+  <div class="home-right">
+    <h1 class="home-h1">Hi, I'm Vikash</h1>
+
+    <h4 class="home-h6">
+      Data Analyst | Accounts Assistant
+    </h4>
+
+    <p class="home-para">
+      Detail-oriented professional with knowledge of Data Analytics
+      and Accounting Operations. Skilled in PostgreSQL, Python,
+      Power BI, Excel, Google Workspace, financial reporting,
+      bank reconciliation, and data-driven decision-making.
     </p>
-    <a href="https://drive.google.com/file/d/1ORpL5ejLi9hdbtYYQBflyGuHQdnBO5LN/view?usp=sharing" target="_blank" id="btn">Download CV</a>
-  </section>
 
-  <section id="skills">
-    <h2 class="section-title">Technical Toolkit</h2>
-    <div class="skills-container">
-      <span class="skills-tag">Python (Pandas, NumPy, Seaborn, Matplotlib)</span>
-      <span class="skills-tag">SQL (MYSQL, PostgreSQL)</span>
-      <span class="skills-tag">Power BI(Power Query, DAX Queries)</span>
-      <span class="skills-tag">Excel (VLOOKUP, Pivot Table)</span>
-      <span class="skills-tag">Exploratory Data Analysis (EDA)</span>
-      <span class="skills-tag">Statistical Analysis</span>
-      <span class="skills-tag">Data Modeling</span>
-      <span class="skills-tag">KPI Reporting</span>
-    </div>
-  </section>
+    <a href="#projects" class="btn">View My Work</a>
+  </div>
 
-  <section id="projects">
-    <h2 class="section-title">Key Projects</h2>
-    
-    <div class="project-card">
-      <h3>Healthcare Data Analysis</h3>
-      <p>Cleaned patient records and cost patterns using SQL and Python. Developed a comprehensive KPI dashboard in Power BI to visualize healthcare trends.</p>
-      <p class="tech-stack">PostgreSQL | Python | Power BI</p>
-    </div>
+</section>
 
-    <div class="project-card">
-      <h3>Zomato Restaurant Analysis</h3>
-      <p>Conducted EDA on pricing and ratings to identify delivery trends. Built an interactive Power BI dashboard to present business insights.</p>
-      <p class="tech-stack">Python | Pandas | Matplotlib | Power BI</p>
-    </div>
+<!-- About -->
+<section id="about">
 
-    <div class="project-card">
-      <h3>HR Analytics Dashboard</h3>
-      <p>Analyzed employee attrition and salary distribution using DAX queries and data modeling in Power BI.</p>
-      <p class="tech-stack">Power BI | DAX | PostgreSQL</p>
-    </div>
-  </section>
+  <h2 class="section-title">Professional Summary</h2>
 
-  <section id="contact">
-    <h2 class="section-title">Let's Connect</h2>
-    <div class="contact-info"><strong>📍 Location:</strong> Mathura, Uttar Pradesh</div>
-    <div class="contact-info"><strong>📱 WhatsApp:</strong> +91 9259275873</div>
-    <div class="contact-info"><strong>✉️ Email:</strong> <a href="mailto:vikashbhandari259@gmail.com">vikashbhandari259@gmail.com</a></div>
-    <div class="contact-info"><strong>🔗 LinkedIn:</strong> <a href="https://linkedin.com/in/vikash-bhandari" target="_blank">vikash-bhandari</a></div>
-    <div class="contact-info"><strong>💻 GitHub:</strong> <a href="https://github.com/vikash-2k25" target="_blank">vikash-2k25</a></div>
-  </section>
+  <p style="line-height:1.8; color:#ddd;">
+    Results-driven professional with knowledge of Data Analytics
+    and Accounting. Proficient in PostgreSQL, Python
+    (Pandas, NumPy, Matplotlib), Power BI, Advanced Excel,
+    and Google Workspace. Familiar with financial reporting,
+    accounts payable and receivable, bank reconciliation, GST,
+    TDS, invoice processing, and accounting fundamentals.
+    Capable of transforming raw data into actionable business
+    insights and supporting accurate financial record management.
+  </p>
 
-  <footer>
-    <p>Vikash Bhandari | Data Analyst Portfolio</p>
-  </footer>
+  <div class="resume-buttons">
 
-  <script>
-    // Mobile Menu Toggle Logic
-    const menuToggle = document.getElementById('mobile-menu');
-    const navList = document.getElementById('nav-list');
+    <a
+      href="https://drive.google.com/file/d/1ORpL5ejLi9hdbtYYQBflyGuHQdnBO5LN/view?usp=sharing"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn">
+      Data Analytics Resume
+    </a>
 
-    menuToggle.addEventListener('click', () => {
-      navList.classList.toggle('active');
-    });
+    <a
+      href="https://docs.google.com/document/d/1poUB3qASVVXjdYJqTpDa9SuJI86oylDB/edit?usp=drivesdk&ouid=117834996518882755118&rtpof=true&sd=true"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn">
+      Accounts Resume
+    </a>
 
-    // Close menu when clicking a link (Mobile optimization)
-    document.querySelectorAll('nav ul li a').forEach(link => {
-      link.addEventListener('click', () => {
-        navList.classList.remove('active');
-      });
-    });
-  </script>
+  </div>
+
+</section>
+
+<!-- Skills -->
+<section id="skills">
+
+  <h2 class="section-title">Technical Toolkit</h2>
+
+  <h3 class="sub-title">1. Data Analytics Skills</h3>
+
+  <div class="skills-container">
+    <span class="skills-tag">Python</span>
+    <span class="skills-tag">Pandas</span>
+    <span class="skills-tag">NumPy</span>
+    <span class="skills-tag">Matplotlib</span>
+    <span class="skills-tag">Seaborn</span>
+    <span class="skills-tag">SQL</span>
+    <span class="skills-tag">MySQL</span>
+    <span class="skills-tag">PostgreSQL</span>
+    <span class="skills-tag">Power BI</span>
+    <span class="skills-tag">Power Query</span>
+    <span class="skills-tag">DAX</span>
+    <span class="skills-tag">Advanced Excel</span>
+    <span class="skills-tag">Pivot Tables</span>
+    <span class="skills-tag">VLOOKUP / XLOOKUP</span>
+    <span class="skills-tag">Exploratory Data Analysis</span>
+    <span class="skills-tag">Data Cleaning</span>
+    <span class="skills-tag">Data Visualization</span>
+    <span class="skills-tag">Statistical Analysis</span>
+    <span class="skills-tag">KPI Reporting</span>
+    <span class="skills-tag">Data Modeling</span>
+  </div>
+
+  <h3 class="sub-title">2. Accounts Assistant Skills</h3>
+
+  <div class="skills-container">
+    <span class="skills-tag">Accounting Fundamentals</span>
+    <span class="skills-tag">Tally Prime</span>
+    <span class="skills-tag">Journal Entries</span>
+    <span class="skills-tag">Ledger Management</span>
+    <span class="skills-tag">Accounts Payable</span>
+    <span class="skills-tag">Accounts Receivable</span>
+    <span class="skills-tag">Invoice Processing</span>
+    <span class="skills-tag">Purchase & Sales Entries</span>
+    <span class="skills-tag">Bank Reconciliation</span>
+    <span class="skills-tag">GST Basics</span>
+    <span class="skills-tag">TDS Basics</span>
+    <span class="skills-tag">Debit & Credit Notes</span>
+    <span class="skills-tag">Cash Book Management</span>
+    <span class="skills-tag">Petty Cash Management</span>
+    <span class="skills-tag">Trial Balance</span>
+    <span class="skills-tag">Profit & Loss Account</span>
+    <span class="skills-tag">Balance Sheet Basics</span>
+    <span class="skills-tag">Expense Tracking</span>
+    <span class="skills-tag">Financial Documentation</span>
+    <span class="skills-tag">Payroll Basics</span>
+  </div>
+
+  <h3 class="sub-title">3. Google Workspace Skills</h3>
+
+  <div class="skills-container">
+    <span class="skills-tag">Google Sheets</span>
+    <span class="skills-tag">Google Docs</span>
+    <span class="skills-tag">Google Slides</span>
+    <span class="skills-tag">Google Drive</span>
+    <span class="skills-tag">Google Forms</span>
+    <span class="skills-tag">Gmail</span>
+    <span class="skills-tag">Google Calendar</span>
+    <span class="skills-tag">Google Meet</span>
+    <span class="skills-tag">Online Collaboration</span>
+    <span class="skills-tag">Cloud File Management</span>
+    <span class="skills-tag">Document Sharing</span>
+    <span class="skills-tag">Spreadsheet Management</span>
+  </div>
+
+  <h3 class="sub-title">4. Professional Skills</h3>
+
+  <div class="skills-container">
+    <span class="skills-tag">Analytical Thinking</span>
+    <span class="skills-tag">Problem Solving</span>
+    <span class="skills-tag">Attention to Detail</span>
+    <span class="skills-tag">Communication Skills</span>
+    <span class="skills-tag">Time Management</span>
+    <span class="skills-tag">Documentation</span>
+    <span class="skills-tag">Team Collaboration</span>
+    <span class="skills-tag">Data Accuracy</span>
+  </div>
+
+</section>
+
+<!-- Projects -->
+<section id="projects">
+
+  <h2 class="section-title">Key Projects</h2>
+
+  <div class="project-card">
+    <h3>Healthcare Data Analysis</h3>
+
+    <p>
+      Cleaned patient records and analyzed healthcare cost patterns
+      using SQL and Python. Developed a comprehensive KPI dashboard
+      in Power BI to visualize healthcare trends.
+    </p>
+
+    <p class="tech-stack">
+      PostgreSQL | Python | Power BI
+    </p>
+  </div>
+
+  <div class="project-card">
+    <h3>Zomato Restaurant Analysis</h3>
+
+    <p>
+      Conducted EDA on restaurant pricing and ratings to identify
+      delivery trends. Built an interactive Power BI dashboard
+      to present business insights.
+    </p>
+
+    <p class="tech-stack">
+      Python | Pandas | Matplotlib | Power BI
+    </p>
+  </div>
+
+  <div class="project-card">
+    <h3>HR Analytics Dashboard</h3>
+
+    <p>
+      Analyzed employee attrition and salary distribution using
+      DAX queries and data modeling in Power BI.
+    </p>
+
+    <p class="tech-stack">
+      Power BI | DAX | PostgreSQL
+    </p>
+  </div>
+
+</section>
+
+<!-- Contact -->
+<section id="contact">
+
+  <h2 class="section-title">Let's Connect</h2>
+
+  <div class="contact-info">
+    <strong>📍 Location:</strong> Mathura, Uttar Pradesh
+  </div>
+
+  <div class="contact-info">
+    <strong>📱 WhatsApp:</strong> +91 9259275873
+  </div>
+
+  <div class="contact-info">
+    <strong>✉️ Email:</strong>
+    <a href="mailto:vikashbhandari259@gmail.com">
+      vikashbhandari259@gmail.com
+    </a>
+  </div>
+
+  <div class="contact-info">
+    <strong>🔗 LinkedIn:</strong>
+    <a href="https://linkedin.com/in/vikash-bhandari"
+       target="_blank" rel="noopener noreferrer">
+      vikash-bhandari
+    </a>
+  </div>
+
+  <div class="contact-info">
+    <strong>💻 GitHub:</strong>
+    <a href="https://github.com/vikash-2k25"
+       target="_blank" rel="noopener noreferrer">
+      vikash-2k25
+    </a>
+  </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Vikash Bhandari | Data Analyst | Accounts Assistant</p>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<!-- Mobile Menu -->
+<script>
+const menuToggle = document.getElementById('mobile-menu');
+const navList = document.getElementById('nav-list');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navList.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+});
+
+document.querySelectorAll('#nav-list a').forEach(link => {
+  link.addEventListener('click', () => {
+    navList.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+</script>
 
 </body>
 </html>
